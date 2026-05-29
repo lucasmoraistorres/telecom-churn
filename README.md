@@ -1,6 +1,6 @@
 # Telecom Customer Churn Analytics
 
-Projeto completo de ciencia de dados para diagnosticar, explicar e prever churn em uma empresa de telecomunicacoes usando o dataset **Telco Customer Churn** do Kaggle.
+Projeto de ciencia de dados para diagnosticar, explicar e prever churn em uma empresa de telecomunicacoes usando o dataset **Telco Customer Churn** do Kaggle.
 
 O objetivo e tratar o problema como um case real de negocio: entender fatores de cancelamento, identificar segmentos de risco, construir features com racional comercial, treinar modelos preditivos e transformar os achados em recomendacoes executivas.
 
@@ -95,44 +95,6 @@ Metricas:
 
 Para churn, **recall** e especialmente importante porque perder um cliente de alto risco pode custar mais do que abordar alguns clientes que nao cancelariam. Ainda assim, a decisao final deve equilibrar recall, precision e capacidade operacional da equipe de retencao.
 
-## Principais insights esperados
-
-Os notebooks e o pipeline calculam os numeros automaticamente. Em termos de negocio, o dataset normalmente mostra os seguintes padroes:
-
-- contratos mensais concentram o maior risco estrutural;
-- clientes de baixa tenure sao mais vulneraveis;
-- ausencia de suporte tecnico e seguranca online aumenta churn;
-- monthly charges altos podem indicar pressao de preco;
-- metodo de pagamento ajuda a separar perfis comportamentais;
-- maior quantidade de servicos tende a fortalecer retencao.
-
-## Como executar
-
-Crie e ative um ambiente virtual:
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Baixe ou valide o dataset:
-
-```bash
-python scripts/download_data.py
-```
-
-Execute o pipeline completo:
-
-```bash
-python scripts/run_pipeline.py
-```
-
-Ou abra os notebooks em ordem:
-
-```bash
-jupyter lab
-```
 
 ## Dados
 
@@ -166,9 +128,3 @@ Depois de executar o pipeline:
 - `reports/high_risk_segments.csv`
 - `reports/feature_importance.csv`
 - `reports/figures/*.png`
-
-## Conclusao executiva
-
-O churn de telecom nao deve ser tratado apenas como uma classificacao binaria. Ele combina ciclo de vida, tipo de contrato, percepcao de valor, suporte, composicao de servicos e pressao de preco. A recomendacao central e usar o modelo como mecanismo de priorizacao, mas transformar as acoes em jornadas comerciais especificas por segmento.
-
-Este repositorio foi desenhado para demonstrar uma abordagem senior: clareza de negocio, arquitetura limpa, reproducibilidade, interpretabilidade e comunicacao executiva.

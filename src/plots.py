@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
 import pandas as pd
 import seaborn as sns
 
@@ -61,7 +62,7 @@ def plot_churn_distribution(df: pd.DataFrame, target: str = "Churn") -> plt.Axes
     order = ["No", "Yes"]
     counts = df[target].value_counts(normalize=True).reindex(order) * 100
     sns.barplot(x=counts.index, y=counts.values, ax=ax, palette=[PRIMARY, SECONDARY])
-    ax.set_title("Churn representa uma perda relevante da base de clientes")
+    ax.set_title("Quase 1 em cada 4 clientes cancelou o serviço")
     ax.set_xlabel("Churn")
     ax.set_ylabel("% da base")
     ax.set_ylim(0, max(100, counts.max() + 10))
@@ -179,3 +180,111 @@ def plot_segment_heatmap(
     ax.set_ylabel(index)
     return ax
 
+
+def plot_churn_rate_by_service(
+    df: pd.DataFrame,
+    feature: str,
+    target: str = "Churn",
+    title: str | None = None,
+    figsize: tuple[int, int] = (10, 5),
+) -> plt.Axes:
+
+    # =========================
+    # ESTILO
+    # =========================
+    sns.set_theme(
+        style="white",
+        context="talk",
+    )
+
+    # =========================
+    # AGREGAÇÃO
+    # =========================
+    summary = (
+        df.groupby(feature)[target]
+        .apply(lambda x: x.eq("Yes").mean() * 100)
+        .reset_index(name="churn_rate")
+        .sort_values(feature)
+    )
+
+    # =========================
+    # FIGURA
+    # =========================
+    fig, ax = plt.subplots(figsize=figsize)
+
+    # =========================
+    # LINHA
+    # =========================
+    sns.lineplot(
+        data=summary,
+        x=feature,
+        y="churn_rate",
+        marker="o",
+        linewidth=3,
+        markersize=8,
+        color="#2563eb",
+        ax=ax,
+    )
+
+    # =========================
+    # ÁREA SUAVE
+    # =========================
+    ax.fill_between(
+        summary[feature],
+        summary["churn_rate"],
+        alpha=0.12,
+        color="#2563eb",
+    )
+
+    # =========================
+    # TÍTULO
+    # =========================
+    ax.set_title(
+        title or "Maior profundidade de serviços reduz churn",
+        fontsize=18,
+        fontweight="bold",
+        pad=20,
+    )
+
+    # =========================
+    # EIXOS
+    # =========================
+    ax.set_xlabel("Quantidade de serviços")
+    ax.set_ylabel("Taxa de churn")
+
+    ax.yaxis.set_major_formatter(mtick.PercentFormatter())
+
+    # =========================
+    # GRID
+    # =========================
+    ax.grid(
+        axis="y",
+        linestyle="--",
+        alpha=0.25,
+    )
+
+    ax.grid(axis="x", visible=False)
+
+    # =========================
+    # LABELS
+    # =========================
+    for x, y in zip(summary[feature], summary["churn_rate"]):
+
+        ax.text(
+            x,
+            y + 1,
+            f"{y:.1f}%",
+            ha="center",
+            fontsize=10,
+            fontweight="semibold",
+            color="#1e293b",
+        )
+
+    # =========================
+    # LIMPEZA VISUAL
+    # =========================
+    sns.despine()
+
+    plt.tight_layout()
+
+    return ax
