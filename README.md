@@ -66,7 +66,7 @@ telecom-churn-project/
 
 ## Features de negocio
 
-O projeto cria variaveis desenhadas para leitura executiva e uso em modelagem:
+O projeto possui variaveis desenhadas para leitura executiva e uso em modelagem:
 
 - `tenure_group`: estagio do ciclo de vida do cliente.
 - `services_count`: profundidade do relacionamento com a empresa.
@@ -97,8 +97,6 @@ Para churn, **recall** e especialmente importante porque perder um cliente de al
 
 
 ## Dados
-
-O dataset nao e versionado neste repositorio. Coloque o CSV em `data/raw/` ou use o script de download. O projeto procura automaticamente por nomes como:
 
 - `WA_Fn-UseC_-Telco-Customer-Churn.csv`
 - `Telco-Customer-Churn.csv`
